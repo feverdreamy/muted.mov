@@ -1,0 +1,77 @@
+/* only on the web */
+#two, #min, #close, [data-tab=Screens] { display: none; }
+#view { touch-action: none; }
+.gated #bar, .gated #dock, .gated #hint { visibility: hidden; }
+.gated #view { cursor: default; }
+#gate { position: fixed; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; text-align: center; background: radial-gradient(70% 80% at 50% 50%, rgba(0, 0, 0, .74), rgba(0, 0, 0, .25)); scrollbar-width: none; transition: opacity 1.2s ease; }
+#gate[hidden] { display: none; }
+#gate.gone { opacity: 0; pointer-events: none; }
+#gate h1 { margin: 0; font: 400 clamp(52px, 8vw, 104px)/1 'Sitka Banner', 'Sitka', Georgia, serif; letter-spacing: -.03em; text-shadow: 0 2px 40px #000; }
+#gate p { margin: 0 0 26px; max-width: 34em; font: 400 19px/1.5 'Sitka Text', 'Sitka', Georgia, serif; color: #d9d3ca; text-shadow: 0 1px 16px #000; }
+#go { display: flex; align-items: center; gap: 18px; padding: 26px 46px; border-radius: 20px; background: #f3efe9; color: #100f11; font-size: 25px; font-weight: 600; letter-spacing: -.01em; transition: background .2s; }
+#go:hover { background: #fff; }
+#go svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+#small { padding: 9px 16px; border-radius: 9px; color: #cfc9c0; text-shadow: 0 1px 10px #000; }
+#small:hover { background: rgba(255, 255, 255, .1); color: #fff; }
+#ticks { display: grid; gap: 11px; margin-top: 30px; justify-items: start; color: #e6e0d8; font-size: 15px; text-shadow: 0 1px 10px #000; }
+#ticks label { display: flex; align-items: center; gap: 11px; cursor: pointer; }
+#ticks label[hidden] { display: none; }
+#ticks label { text-align: left; }
+#ticks input { flex: none; width: 19px; height: 19px; margin: 0; accent-color: #f3efe9; cursor: pointer; }
+#ticks small { font-size: 15px; color: #bdb7ae; }
+#offer { position: fixed; inset: 0; z-index: 4; display: grid; place-items: center; }
+#offer[hidden] { display: none; }
+#offer span { padding: 18px 30px; border-radius: 16px; background: #f3efe9; color: #100f11; font-size: 21px; font-weight: 600; }
+#why { display: none; }
+.cannot #why { display: block; }
+.cannot #go, .cannot #small, .cannot #ticks, .cannot #what { display: none; }
+#dock { flex-wrap: wrap; row-gap: 8px; }
+@media (max-width: 760px) { .cards { grid-template-columns: repeat(2, 1fr); } #dock { bottom: 16px; } #hint { bottom: 168px; padding: 0 20px; } #toast { bottom: 128px; width: max-content; max-width: calc(100vw - 48px); } body:has(#toast.on) #hint { visibility: hidden; } #name { min-width: 190px; } #caption { left: 20px; bottom: 130px; font-size: 34px; } #go { padding: 22px 32px; font-size: 21px; } }
+@media (max-height: 560px) { #gate { justify-content: safe center; overflow-y: auto; gap: 8px; padding: 12px 24px; } #gate h1 { font-size: 40px; } #gate p { margin-bottom: 8px; font-size: 16px; line-height: 1.4; } #go { padding: 14px 28px; font-size: 19px; border-radius: 14px; } #go svg { width: 22px; height: 22px; } #ticks { margin-top: 8px; gap: 7px; } }
+/* Firefox draws its sliders with other names */
+.slider input::-moz-range-track { height: 3px; border-radius: 3px; background: rgba(255, 255, 255, .19); }
+.slider input::-moz-range-progress { height: 3px; border-radius: 3px; background: var(--hue); }
+.slider input::-moz-range-thumb { width: 15px; height: 15px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 1px 5px rgba(0, 0, 0, .55); }
+/* nothing to press until the first scene is there */
+#go, #small { transition: background .2s, opacity .6s; }
+#go:disabled, #small:disabled { opacity: .45; pointer-events: none; }
+.open #hint { visibility: hidden; }
+#gate { overflow-y: auto; justify-content: safe center; }
+#ticks[hidden], #take, #small[hidden] { display: none; }
+.slow #take, .cannot #take { display: inline-block; font-size: 18px; color: #f3efe9; text-underline-offset: 5px; user-select: text; }
+.slow #why { display: block; margin: 0; font-size: 15px; }
+.cannot #gate { background: linear-gradient(#0002, #0009 32%, #000d 75%), var(--still) center / cover no-repeat, black; }
+.cannot #why { max-width: 28em; margin-bottom: 0; }
+@media (max-width: 1200px) { .open #toast { bottom: 142px; left: calc(50% - var(--pw) / 2); } }
+/* nothing connected yet: a card that says how, and a way back to it at the top */
+#sound { display: none; }
+.deaf #bar #sound { display: block; background: #f3efe9; color: #151316; font-weight: 600; }
+#card { position: fixed; z-index: 3; right: 30px; bottom: 30px; width: min(400px, calc(100vw - 32px)); max-height: calc(100vh - 90px); overflow-y: auto; box-sizing: border-box; padding: 24px 26px 20px; border-radius: 20px; background: rgba(14, 13, 16, .86); backdrop-filter: blur(22px); border: 1px solid var(--line); opacity: 0; visibility: hidden; transform: translateY(22px); transition: opacity .6s, transform .6s cubic-bezier(.2, .8, .2, 1), visibility 0s .6s; }
+#card.on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.gated #card, .open #card { visibility: hidden; opacity: 0; }
+#card h2 { margin: 0 34px 12px 0; font: 400 25px/1.2 'Sitka Heading', 'Sitka', Georgia, serif; color: #f3efe9; }
+#card ol { margin: 0 0 16px; padding-left: 1.25em; font-size: 15px; line-height: 1.65; color: #d9d3ca; }
+#card b { color: #fff; font-weight: 600; }
+#card-why { margin: 0 0 12px; font-size: 15px; line-height: 1.5; color: #ffc98a; }
+#card button { justify-content: center; text-align: center; }
+#card-pc { width: 100%; padding: 14px; border-radius: 12px; background: #f3efe9; color: #100f11; font-size: 17px; font-weight: 600; }
+#card-pc:hover { background: #fff; }
+#card .ways { display: flex; gap: 8px; margin-top: 8px; }
+#card .ways button { flex: 1; padding: 12px 8px; border-radius: 12px; border: 1px solid var(--line); color: #e6e0d8; font-size: 15px; }
+#card .ways button:hover { background: rgba(255, 255, 255, .1); color: #fff; }
+#card.few #card-song { background: #f3efe9; color: #100f11; font-weight: 600; }
+#card .way[hidden], #card [hidden] { display: none; }
+#card .note { margin: 12px 0 0; font-size: 13px; color: #aaa49b; }
+#card .note + .note { margin-top: 4px; }
+#card a, #gate .get-app a, .get-code { color: #f3efe9; text-underline-offset: 4px; }
+#card-no { position: absolute; top: 16px; right: 16px; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 10px; }
+#card-no:hover { background: rgba(255, 255, 255, .1); }
+#card-no svg { width: 20px; height: 20px; fill: none; stroke: #cfc9c0; stroke-width: 2; stroke-linecap: round; }
+#gate .get-app { margin: 26px 0 0; font: inherit; font-size: 15px; color: #cfc9c0; }
+#gate [hidden] { display: none; }
+.get-code { font-size: 14px; }
+.cannot #gate .get-app { margin-top: 10px; }
+@media (max-width: 1500px) { body:has(#card.on) #dock, body:has(#card.on) #caption { visibility: hidden; } }
+body:has(#card.on) #hint { visibility: hidden; }
+@media (max-width: 760px), (max-height: 620px) { #card { right: 16px; bottom: 16px; max-height: calc(100vh - 80px); padding: 20px 20px 16px; } }
+@media (prefers-reduced-motion: reduce) { #card { transition: none; } }

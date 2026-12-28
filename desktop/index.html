@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tonoscope</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'; frame-src 'none'">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="still">
+<canvas id="view"></canvas>
+<div id="caption" aria-live="polite"></div>
+<div id="hint"></div>
+<nav id="bar" aria-label="Window">
+  <span class="drag"></span>
+  <button id="two" aria-pressed="false" hidden>Second screen</button>
+  <button id="menu" aria-expanded="false">Settings</button>
+  <button id="full">Full screen</button>
+  <button id="min">Minimise</button>
+  <button id="close">Close</button>
+</nav>
+<nav id="dock" aria-label="Scenes">
+  <div class="step">
+    <button id="prev" aria-label="Previous scene"></button>
+    <button id="name" title="All scenes"></button>
+    <button id="next" aria-label="Next scene"></button>
+  </div>
+  <button id="all" aria-expanded="false">All scenes</button>
+  <button id="lock" aria-pressed="false"></button>
+  <button id="cine" aria-pressed="false">Cinematic</button>
+</nav>
+<aside id="panel" aria-label="All scenes"><div id="gallery"></div><div id="settings" hidden></div></aside>
+<div id="toast" role="status"></div>
+<div id="oops" role="alert" hidden></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

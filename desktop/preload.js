@@ -1,0 +1,20 @@
+const { contextBridge, ipcRenderer } = require('electron');
+contextBridge.exposeInMainWorld('host', {
+  job: ipcRenderer.sendSync('job'),
+  ...ipcRenderer.sendSync('begin'),
+  fullscreen: on => ipcRenderer.invoke('fullscreen', on),
+  minimize: () => ipcRenderer.invoke('minimize'),
+  quit: () => ipcRenderer.invoke('quit'),
+  read: () => ipcRenderer.invoke('read'),
+  picture: b => ipcRenderer.invoke('picture', b),
+  show: p => ipcRenderer.invoke('show', p),
+  settings: t => ipcRenderer.invoke('settings', t),
+  screens: () => ipcRenderer.invoke('screens'),
+  onscreens: f => ipcRenderer.on('screens-changed', () => f()),
+  screensaver: o => ipcRenderer.invoke('screensaver', o),
+  onrest: f => ipcRenderer.on('rest', (_e, on) => f(on)),
+  report: t => ipcRenderer.invoke('report', t),
+  jobSave: (n, b) => ipcRenderer.invoke('job-save', n, b),
+  jobPage: n => ipcRenderer.invoke('job-page', n),
+  jobDone: c => ipcRenderer.invoke('job-done', c),
+});

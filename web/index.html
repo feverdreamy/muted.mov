@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>muted.mov</title>
+<meta name="description" content="Play some music. Millions of glittering grains move to whatever you are listening to.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="muted.mov">
+<meta property="og:description" content="Play some music. Millions of glittering grains move to whatever you are listening to.">
+<meta property="og:image" content="https://muted.mov/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' blob: data:">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="web.css">
+</head>
+<body class="still gated">
+<canvas id="view"></canvas>
+<div id="caption" aria-live="polite"></div>
+<div id="hint"></div>
+<nav id="bar" aria-label="Window">
+  <span class="drag"></span>
+  <button id="two" aria-pressed="false" hidden>Second screen</button>
+  <button id="sound">Connect sound</button>
+  <button id="menu" aria-expanded="false">Settings</button>
+  <button id="full">Full screen</button>
+  <button id="min">Minimise</button>
+  <button id="close">Close</button>
+</nav>
+<nav id="dock" aria-label="Scenes">
+  <div class="step">
+    <button id="prev" aria-label="Previous scene"></button>
+    <button id="name" title="All scenes"></button>
+    <button id="next" aria-label="Next scene"></button>
+  </div>
+  <button id="all" aria-expanded="false">All scenes</button>
+  <button id="lock" aria-pressed="false"></button>
+  <button id="cine" aria-pressed="false">Cinematic</button>
+</nav>
+<aside id="panel" aria-label="All scenes"><div id="gallery"></div><div id="settings" hidden></div></aside>
+<main id="gate">
+  <h1>muted.mov</h1>
+  <p id="what" role="status">Millions of grains that move to your music. Go straight in and connect the sound inside, or tick it here first.</p>
+  <p id="why" role="status"></p>
+  <a id="take" href="https://muted.mov/">muted.mov</a>
+  <button id="go" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Getting ready</button>
+  <button id="small" disabled>Start without full screen</button>
+  <div id="ticks">
+    <label><input type="checkbox" id="want-pc"><span>Listen to this computer <small>you choose the tab next</small></span></label>
+    <label><input type="checkbox" id="want-mic"><span>Listen through the microphone <small>for music on a phone or speaker</small></span></label>
+  </div>
+  <p class="get-app" hidden><a target="_blank" rel="noopener">Download it for Windows</a> and it hears everything you play, with nothing to connect.</p>
+  <a class="get-code" target="_blank" rel="noopener" hidden>Source on GitHub</a>
+</main>
+<section id="card" aria-label="Connect sound" inert>
+  <button id="card-no" aria-label="Not now"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <h2>It can’t hear your music yet</h2>
+  <p id="card-why" role="status" hidden></p>
+  <div class="way">
+    <ol><li>Play music in another tab, like YouTube or Spotify.</li><li>Press the button and choose that tab.</li><li>Leave <b>Also share tab audio</b> on, then press Share.</li></ol>
+    <button id="card-pc">Connect a tab</button>
+  </div>
+  <div class="ways"><button id="card-song">Play a song file</button><button id="card-mic">Use the microphone</button></div>
+  <p class="note way">Music in an app? Choose <b>Entire screen</b> instead and share its audio.</p>
+  <p class="note">Only the sound is used, and nothing leaves your device.</p>
+  <p class="note get-app" hidden>Too fiddly? <a target="_blank" rel="noopener">The Windows version</a> hears everything by itself.</p>
+</section>
+<button id="offer" hidden><span>Click anywhere for full screen</span></button>
+<div id="toast" role="status"></div>
+<div id="oops" role="alert" hidden></div>
+<script src="js/host.js"></script>
+<script type="module" src="js/web.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

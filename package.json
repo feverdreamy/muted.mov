@@ -1,0 +1,1 @@
+{ "name": "muted.mov", "private": true, "description": "Millions of glittering grains that move to your music", "license": "MIT", "scripts": { "start": "electron desktop", "web": "npx http-server web -c-1 -o" }, "devDependencies": { "electron": "40.10.6" } }

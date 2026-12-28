@@ -1,0 +1,12 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  X-Frame-Options: DENY
+  Permissions-Policy: display-capture=(self), microphone=(self), fullscreen=(self), screen-wake-lock=(self), camera=(), geolocation=()
+  Cache-Control: private, no-cache
+/
+  ! Cache-Control
+  Cache-Control: private, no-cache, no-transform
+/scenes/*
+  ! Cache-Control
+  Cache-Control: public, max-age=86400
