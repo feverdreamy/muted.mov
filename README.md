@@ -2,7 +2,7 @@
 
 Millions of glittering grains that move to whatever you're listening to.
 
-![A black hole, its disc made of the music's spectrum](<pictures/black hole.jpg>)
+![A black hole, its disc made of the music's spectrum](images/black-hole.jpg)
 
 **[Open it in your browser](https://muted.mov)**, or get **Tonoscope**, the Windows version, from the releases page. The Windows version hears everything your PC plays by itself, so there is nothing to connect.
 
