@@ -4,15 +4,13 @@ Millions of glittering grains that move to whatever you're listening to.
 
 ![A black hole, its disc made of the music's spectrum](images/black-hole.jpg)
 
-**[Open it in your browser](https://muted.mov)**, or get **Tonoscope**, the Windows version, from the releases page. The Windows version hears everything your PC plays by itself, so there is nothing to connect.
+**[Open it in your browser](https://muted.mov)**, or get **Tonoscope**, the Windows version, from the [releases page](https://github.com/feverdreamy/muted.mov/releases/latest). The Windows version hears everything your PC plays by itself, so there is nothing to connect.
 
 > **Flashing:** fast music can make bright parts of the picture flash quickly. If that affects you, switch on **Gentle light** in Settings, Light. It softens flashes, but it can't promise that nobody is affected.
 
 ## Get it for Windows
 
-The ZIP is being added to the releases page. Until it's there, you can run it from the source, below.
-
-1. Download the ZIP from the releases page and unpack it anywhere.
+1. Download **Tonoscope-windows.zip** from the [releases page](https://github.com/feverdreamy/muted.mov/releases/latest) and unpack it anywhere.
 2. Open **Start Tonoscope**.
 3. Play some music.
 
